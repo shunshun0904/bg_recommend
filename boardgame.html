@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボドゲレコメンド | Shun</title>
+<meta name="description" content="5つの質問に答えるだけ。BoardGameGeek の実データをもとに、はじめての人にぴったりのボードゲームを提案します。">
+<meta property="og:title" content="ボドゲレコメンド">
+<meta property="og:description" content="5問に答えるだけ。BGG の実データからあなたに合うボードゲームを提案します。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://boardgamegeek.com">
+<link rel="preconnect" href="https://cf.geekdo-images.com">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dice" aria-hidden="true">🎲</span>Shun</a>
+    <nav class="nav" aria-label="メイン">
+      <a href="index.html">ホーム</a>
+      <a href="index.html#works">つくったもの</a>
+      <a href="boardgame.html">ボドゲレコメンド</a>
+      <button type="button" class="theme-toggle" aria-label="テーマを切り替え">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="bg-hero">
+    <div class="wrap narrow">
+      <h1>ボドゲレコメンド</h1>
+      <p>
+        「ボードゲームって面白いらしいけど、何から買えばいいの？」という人のためのページです。
+        5つの質問に答えると、世界最大のボードゲームデータベース <strong>BoardGameGeek</strong> の実データ
+        （プレイ人数の投票結果・プレイ時間・ルールの重さ・ユーザー評価・メカニクス）を照らし合わせて、
+        いま買って後悔しにくい作品を提案します。
+      </p>
+      <div class="status" id="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="status-text">準備しています…</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap narrow">
+    <div class="card quiz" id="quiz"><!-- JS が描画します --></div>
+
+    <p class="hint">
+      ※ 診断結果はサーバーに送信されません。すべてブラウザの中だけで計算しています。
+    </p>
+
+    <details class="card collection-box">
+      <summary>BGG アカウントをお持ちの方（任意）</summary>
+      <form id="collection-form">
+        <div class="row">
+          <input type="text" id="bgg-user" placeholder="BGG のユーザー名" autocomplete="off" aria-label="BGG のユーザー名">
+          <button type="submit" class="btn">コレクションを反映</button>
+        </div>
+      </form>
+      <p id="collection-msg">
+        すでに持っているゲームを候補から除外し、高評価をつけた作品のメカニクス傾向を推薦に反映します。
+      </p>
+    </details>
+  </section>
+
+  <section class="wrap narrow">
+    <div class="results" id="results"><!-- JS が描画します --></div>
+  </section>
+
+  <section class="wrap narrow hotness">
+    <h2 style="font-size:20px;margin-bottom:2px">いま BGG で話題の作品</h2>
+    <p style="color:var(--text-mute);font-size:13.5px;margin:0 0 16px">
+      BGG Hotness（アクセスや登録が急増している作品のリアルタイムランキング）
+    </p>
+    <div class="hot-strip" id="hot-strip">
+      <div class="hot-item"><div class="ph skeleton"></div></div>
+      <div class="hot-item"><div class="ph skeleton"></div></div>
+      <div class="hot-item"><div class="ph skeleton"></div></div>
+      <div class="hot-item"><div class="ph skeleton"></div></div>
+      <div class="hot-item"><div class="ph skeleton"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap narrow section">
+    <h2>スコアの付け方</h2>
+    <p class="section-sub">なんとなくのおすすめではなく、BGG の数値を使って計算しています。</p>
+    <ul class="fact-list">
+      <li><span class="k">人数 30点</span><span><code>suggested_numplayers</code> 投票。「その人数がベスト」と答えた人の割合をそのまま点数に反映します。</span></li>
+      <li><span class="k">時間 20点</span><span><code>minplaytime</code> / <code>maxplaytime</code> と希望時間の重なりを見ます。</span></li>
+      <li><span class="k">重さ 25点</span><span><code>averageweight</code>（1〜5）。「ほぼ初めて」なら 1.5 前後を中心に、2.6 を超えると大きく減点します。</span></li>
+      <li><span class="k">雰囲気 15点</span><span><code>boardgamecategory</code> / <code>boardgamemechanic</code> から遊び味を推定して照合します。</span></li>
+      <li><span class="k">相手 10点</span><span><code>minage</code> と人数レンジ。家族なら対象年齢、2人なら2人用の名作を優先します。</span></li>
+      <li><span class="k">評価 10点</span><span><code>bayesaverage</code>（評価数で補正された BGG のランキング用スコア）。</span></li>
+    </ul>
+  </section>
+</main>
+
+<dialog class="detail" id="detail" aria-label="ゲームの詳細"></dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Shun</span>
+    <span class="powered-by">
+      powered by <a href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer">BGG</a>
+    </span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script type="module" src="assets/js/boardgame.js"></script>
+</body>
+</html>

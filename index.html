@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shun — 自己紹介</title>
+<meta name="description" content="Shun の自己紹介ページ。つくったものと、ボードゲームのレコメンドアプリ。">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dice" aria-hidden="true">🎲</span>Shun</a>
+    <nav class="nav" aria-label="メイン">
+      <a href="index.html">ホーム</a>
+      <a href="index.html#works">つくったもの</a>
+      <a href="boardgame.html">ボドゲレコメンド</a>
+      <button type="button" class="theme-toggle" aria-label="テーマを切り替え">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================
+       TODO: 以下のプロフィール文はテンプレートです。
+             ご自身の内容に書き換えてください。
+       ============================================================ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">About me</p>
+          <h1>データと、ボードゲームと。</h1>
+          <p class="lead">
+            データ分析まわりの仕事をしています。休みの日は、気になったテーマを小さなアプリにして遊んでいます。
+            最近いちばんの関心はボードゲーム。せっかくなので、はじめての人向けのレコメンドを作ってみました。
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="boardgame.html">ボドゲレコメンドを試す 🎲</a>
+            <a class="btn btn-ghost" href="https://github.com/shunshun0904" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="avatar" aria-hidden="true">S</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <h2>つくったもの</h2>
+      <p class="section-sub">気になったことを、手を動かして確かめる場所です。</p>
+      <div class="link-cards">
+
+        <a class="card link-card featured" href="boardgame.html">
+          <span class="icon" aria-hidden="true">🎲</span>
+          <h3>ボドゲレコメンド</h3>
+          <p>5問に答えるだけ。BoardGameGeek の実データから、はじめての人に合う1本を提案します。</p>
+        </a>
+
+        <!-- TODO: 以下のカードは差し替え・追加してください -->
+        <a class="card link-card" href="https://github.com/shunshun0904?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">📊</span>
+          <h3>データ分析のあれこれ</h3>
+          <p>クラスタリングや感情分析など、手を動かして試したものを置いています。</p>
+        </a>
+
+        <a class="card link-card" href="https://github.com/shunshun0904" target="_blank" rel="noopener noreferrer">
+          <span class="icon" aria-hidden="true">🛠</span>
+          <h3>GitHub</h3>
+          <p>そのほかのリポジトリはこちらから。</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>すこし詳しく</h2>
+      <p class="section-sub">TODO: ご自身の経歴・興味に書き換えてください。</p>
+      <ul class="fact-list card" style="padding:22px">
+        <li><span class="k">やっていること</span><span>データ分析・機械学習まわり</span></li>
+        <li><span class="k">好きなこと</span><span>ボードゲーム、小さいアプリを作ること</span></li>
+        <li><span class="k">好きなボドゲ</span><span>アクワイア、ハイソサエティ、インペリアル</span></li>
+        <li><span class="k">連絡先</span><span><a href="https://github.com/shunshun0904" target="_blank" rel="noopener noreferrer">GitHub</a> からどうぞ</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Shun</span>
+    <span class="powered-by">
+      ボドゲデータ: powered by <a href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer">BGG</a>
+    </span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
